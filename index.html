@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CubeVision 3D | Smart Rubik's Cube Solver</title>
+
+    <!-- Connecting our CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main application container -->
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <h1>CubeVision <span>3D</span></h1>
+            </div>
+
+            <p class="tagline">
+                Scan. Solve. Master your cube.
+            </p>
+        </header>
+
+
+        <!-- Progress Steps -->
+        <section class="progress-section">
+
+            <div class="step active">
+                <div class="step-number">1</div>
+                <p>SCAN</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <p>VERIFY</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <p>SOLVE</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <p>PLAY</p>
+            </div>
+
+        </section>
+
+
+        <!-- Main Content -->
+        <section class="main-content">
+
+            <div class="scanner-card">
+
+                <div class="scanner-header">
+                    <div>
+                        <span class="section-label">LIVE COMPUTER VISION</span>
+                        <h2>Scan Your Cube</h2>
+                    </div>
+
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        Camera Ready
+                    </div>
+                </div>
+
+
+                <!-- Camera Area -->
+                <div class="camera-container">
+
+                    <video id="camera" autoplay playsinline></video>
+
+                    <!-- 3 × 3 scanning grid -->
+                    <div class="scan-grid">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+
+                    <div class="camera-placeholder" id="cameraPlaceholder">
+                        <div class="camera-icon">📷</div>
+                        <h3>Camera not started</h3>
+                        <p>Start your camera to scan the Rubik's Cube.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Current Face Information -->
+                <div class="face-info">
+
+                    <div class="face-details">
+                        <span class="face-label">CURRENT FACE</span>
+
+                        <div class="face-name">
+                            <span class="color-dot green"></span>
+                            <strong>Front — Green</strong>
+                        </div>
+                    </div>
+
+                    <p class="instruction">
+                        Hold the <strong>Green face</strong> towards the camera
+                        with the <strong>White face pointing upward.</strong>
+                    </p>
+
+                </div>
+
+
+                <!-- Controls -->
+                <div class="controls">
+
+                    <label class="mirror-control">
+                        <input type="checkbox" id="mirrorToggle" checked>
+                        <span>Mirror webcam preview</span>
+                    </label>
+
+                    <div class="button-group">
+                        <button id="startCameraBtn" class="secondary-btn">
+                            📹 Start Camera
+                        </button>
+
+                        <button id="captureBtn" class="primary-btn" disabled>
+                            📸 Capture Face
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Side Information Panel -->
+            <aside class="info-panel">
+
+                <span class="section-label">SCAN PROGRESS</span>
+                <h3>Cube Faces</h3>
+
+                <div class="faces-list">
+
+                    <div class="face-item current">
+                        <span class="mini-color green-bg"></span>
+                        <div>
+                            <strong>Front</strong>
+                            <small>Green</small>
+                        </div>
+                        <span class="face-status">Scanning</span>
+                    </div>
+
+                    <div class="face-item">
+                        <span class="mini-color red-bg"></span>
+                        <div>
+                            <strong>Right</strong>
+                            <small>Red</small>
+                        </div>
+                        <span class="face-status">Pending</span>
+                    </div>
+
+                    <div class="face-item">
+                        <span class="mini-color blue-bg"></span>
+                        <div>
+                            <strong>Back</strong>
+                            <small>Blue</small>
+                        </div>
+                        <span class="face-status">Pending</span>
+                    </div>
+
+                    <div class="face-item">
+                        <span class="mini-color orange-bg"></span>
+                        <div>
+                            <strong>Left</strong>
+                            <small>Orange</small>
+                        </div>
+                        <span class="face-status">Pending</span>
+                    </div>
+
+                    <div class="face-item">
+                        <span class="mini-color white-bg"></span>
+                        <div>
+                            <strong>Up</strong>
+                            <small>White</small>
+                        </div>
+                        <span class="face-status">Pending</span>
+                    </div>
+
+                    <div class="face-item">
+                        <span class="mini-color yellow-bg"></span>
+                        <div>
+                            <strong>Down</strong>
+                            <small>Yellow</small>
+                        </div>
+                        <span class="face-status">Pending</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Lighting Indicator -->
+                <div class="lighting-card">
+                    <div class="lighting-title">
+                        <span>💡</span>
+                        <strong>Lighting Quality</strong>
+                    </div>
+
+                    <div class="quality-bar">
+                        <div class="quality-fill"></div>
+                    </div>
+
+                    <p>
+                        Good lighting improves color-detection accuracy.
+                    </p>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- Connecting our JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
